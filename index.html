@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemanth Dhamodharan | Digital Solutions Analyst Candidate</title>
+    <style>
+        :root {
+            --amex-blue: #006FCF;
+            --amex-navy: #00175A;
+            --amex-dark: #1F2937;
+            --amex-light-bg: #F4F6F8;
+            --amex-card-bg: #FFFFFF;
+            --amex-border: #E5E7EB;
+            --amex-accent: #004B8D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--amex-light-bg);
+            color: var(--amex-dark);
+            line-height: 1.6;
+        }
+
+        
+        h1, h2, h3, .section-header {
+            letter-spacing: 1.5px !important;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        
+        .navbar {
+            background-color: var(--amex-navy);
+            color: #FFFFFF;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--amex-blue);
+        }
+
+        .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 1.5px !important;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px !important;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--amex-blue);
+        }
+
+        
+        .hero {
+            background: linear-gradient(135deg, var(--amex-navy) 0%, var(--amex-blue) 100%);
+            color: #FFFFFF;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 850px;
+            margin: 0 auto 1.5rem auto;
+            opacity: 0.95;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: var(--amex-navy);
+            padding: 0.5rem 1.25rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            letter-spacing: 1.5px !important;
+            text-transform: uppercase;
+        }
+
+        
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            background-color: var(--amex-card-bg);
+            border: 1px solid var(--amex-border);
+            border-radius: 6px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .section-title {
+            color: var(--amex-navy);
+            font-size: 1.35rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--amex-blue);
+            display: inline-block;
+        }
+
+        
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul.bullet-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        ul.bullet-list li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: var(--amex-blue);
+            font-size: 0.8rem;
+            top: 0.1rem;
+        }
+
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        
+        .card {
+            background-color: var(--amex-light-bg);
+            border: 1px solid var(--amex-border);
+            border-radius: 4px;
+            padding: 1.25rem;
+        }
+
+        .card-title {
+            color: var(--amex-navy);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            color: var(--amex-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background-color: #E0F2FE;
+            color: #0369A1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 3px;
+            margin-right: 0.4rem;
+            margin-top: 0.4rem;
+        }
+
+        
+        .note-box {
+            background-color: #EFF6FF;
+            border-left: 4px solid var(--amex-blue);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #1E40AF;
+        }
+
+        
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .course-table th, .course-table td {
+            border: 1px solid var(--amex-border);
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .course-table th {
+            background-color: var(--amex-navy);
+            color: #FFFFFF;
+            letter-spacing: 1.5px !important;
+            font-size: 0.85rem;
+        }
+
+        .course-table tr:nth-child(even) {
+            background-color: var(--amex-light-bg);
+        }
+
+        
+        .footer {
+            background-color: var(--amex-navy);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 4px solid var(--amex-blue);
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">AMERICAN EXPRESS | CANDIDATE PORTFOLIO</a>
+        <ul class="nav-links">
+            <li><a href="#profile">PROFILE</a></li>
+            <li><a href="#competencies">COMPETENCIES</a></li>
+            <li><a href="#coursework">COURSEWORK</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#certifications">CERTIFICATIONS</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <span class="hero-badge">Digital Solutions Analyst Candidate</span>
+        <h1 style="margin-top: 0.75rem;">HEMANTH DHAMODHARAN</h1>
+        <p>Business Computer Information Systems Graduate focused on Power Platform solutions, systems analysis, data analytics, and enterprise governance for American Express National Bank (AENB).</p>
+    </header>
+
+    <div class="container">
+
+        <section id="profile" class="section">
+            <h2 class="section-title">EXECUTIVE PROFILE</h2>
+            <ul class="bullet-list">
+                <li><strong>Target Role Alignment:</strong> Prepared to support the Enterprise Program Management Office (EPMO) at American Express with tool management, software development support, and system integration.</li>
+                <li><strong>Technical Foundation:</strong> Proficient in SQL, Python, Java, Microsoft Excel, Power BI, and database administration with hands on automated tracking experience.</li>
+                <li><strong>Analytical Capabilities:</strong> Skilled in business requirements gathering, structured documentation, UAT coordination, and testing AI workflow automation.</li>
+                <li><strong>Academic Background:</strong> Bachelor of Science in Business Computer Information Systems from the University of North Texas (GPA: 3.2, Awarded May 2026).</li>
+            </ul>
+        </section>
+
+        <section id="competencies" class="section">
+            <h2 class="section-title">CORE COMPETENCIES & TOOLS</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title">PROJECT GOVERNANCE</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>Requirements Gathering</li>
+                        <li>System Documentation</li>
+                        <li>UAT Process Support</li>
+                        <li>Risk Management</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">DATA ANALYTICS & TOOLS</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>SQL & Multi-Table Joins</li>
+                        <li>Microsoft Excel & Spreadsheets</li>
+                        <li>Power BI & Tableau</li>
+                        <li>Python Data Processing</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">DEVELOPMENT & AI</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>Power Platform Ecosystem</li>
+                        <li>AI Workflow Automation</li>
+                        <li>Database Modeling (IBM Db2, MySQL)</li>
+                        <li>System Specification Design</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="coursework" class="section">
+            <h2 class="section-title">RELEVANT ACADEMIC COURSEWORK</h2>
+            
+            <div class="note-box">
+                <strong>Notice:</strong> Some listed courses below reflect completed university curriculum verifiable via LinkedIn (omitted from standard resume due to space constraints).
+            </div>
+
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>COURSE NAME</th>
+                        <th>CORE SKILL</th>
+                        <th>TOOL OR FOCUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Analysis of Business Information Systems</strong></td>
+                        <td>Systems Analysis</td>
+                        <td>Requirements Gathering</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Information Technology Management</strong></td>
+                        <td>IT Governance</td>
+                        <td>Project Management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Introduction to Database Applications</strong></td>
+                        <td>Data Modeling</td>
+                        <td>SQL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Analysis with Spreadsheets</strong></td>
+                        <td>Data Analytics</td>
+                        <td>Microsoft Excel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enterprise Programming</strong></td>
+                        <td>Distributed Systems</td>
+                        <td>MySQL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web Based Information Technologies</strong></td>
+                        <td>System Integration</td>
+                        <td>Web Security</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Computer Science I & II</strong></td>
+                        <td>Software Design</td>
+                        <td>Algorithmic Logic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Finance</strong></td>
+                        <td>Financial Analysis</td>
+                        <td>Risk Management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fundamentals of Information Technology Security</strong></td>
+                        <td>Information Security</td>
+                        <td>SDLC</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administration and Policy in Information Security</strong></td>
+                        <td>Security Architecture</td>
+                        <td>Disaster Recovery</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Data Communications and Networking</strong></td>
+                        <td>Network Architecture</td>
+                        <td>Hardware Analysis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mainframe Concepts</strong></td>
+                        <td>Batch Processing</td>
+                        <td>COBOL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Advanced Mainframe Concepts</strong></td>
+                        <td>System Debugging</td>
+                        <td>JCL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Strategic Management</strong></td>
+                        <td>Process Governance</td>
+                        <td>Strategic Planning</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Statistics with Spreadsheets</strong></td>
+                        <td>Statistical Inference</td>
+                        <td>Excel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accounting Principles I & II</strong></td>
+                        <td>Cost Behavior</td>
+                        <td>Financial Analysis</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title">PROJECT EXPERIENCE</h2>
+            <div class="grid-2">
+                
+                <div class="card">
+                    <div class="card-title">Campground Reservation Database System</div>
+                    <div class="card-subtitle">SQL | IBM Db2 | Spring 2025</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>Designed 4+ table schemas in IBM Db2 using keys and indexes for data integrity.</li>
+                        <li>Constructed 7+ complex SQL queries with multi-table joins and aggregations.</li>
+                        <li>Analyzed occupancy trends and amenity usage patterns for decision support.</li>
+                    </ul>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">IBM Db2</span>
+                    <span class="skill-tag">Data Modeling</span>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Product Profitability & Geographic Analysis</div>
+                    <div class="card-subtitle">Tableau | Business Intelligence | Fall 2024</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>Built interactive Tableau dashboards tracking sales and profit metrics across categories.</li>
+                        <li>Integrated color-coded profit indicators comparing Furniture, Office Supplies, and Tech.</li>
+                        <li>Applied region-specific filters to uncover profit deficits for resource reallocation.</li>
+                    </ul>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Data Analytics</span>
+                    <span class="skill-tag">Dashboard Design</span>
+                </div>
+
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-title">Library Management System</div>
+                    <div class="card-subtitle">Python | Object Oriented Programming | Summer 2024</div>
+                    <ul class="bullet-list" style="font-size: 0.85rem;">
+                        <li>Developed a Python system using inheritance and polymorphism to manage book catalog JSON data.</li>
+                        <li>Created CRUD operations for inventory management, member details, and loan tracking.</li>
+                        <li>Automated status tracking, overdue fine calculations, and lost item reporting.</li>
+                    </ul>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">JSON</span>
+                    <span class="skill-tag">OOP</span>
+                    <span class="skill-tag">Process Automation</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="certifications" class="section">
+            <h2 class="section-title">CERTIFICATIONS & JOB SIMULATIONS</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">Datacom Automation AI Accelerator</div>
+                    <div class="card-subtitle">Spring 2026</div>
+                    <p style="font-size: 0.85rem;">Business Process Analysis, Structured Technical Documentation, AI Workflow Automation, Workflow Mapping, Prompt Engineering, System Specification Design.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Boston Consulting Group Data Science Simulation</div>
+                    <div class="card-subtitle">Spring 2025</div>
+                    <p style="font-size: 0.85rem;">Business Understanding, Hypothesis Development, Data Analysis, Data Visualization, Mathematical Modeling, Python.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Quantium Data Analytics Simulation</div>
+                    <div class="card-subtitle">Spring 2025</div>
+                    <p style="font-size: 0.85rem;">Data Cleaning, Validation, Visualization, Statistical Analysis, A/B Testing, Transactional Integrity, Python, R.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Microsoft Office Specialist: Excel Associate</div>
+                    <div class="card-subtitle">Spring 2024 (Excel 2019)</div>
+                    <p style="font-size: 0.85rem;">Advanced Spreadsheet Analysis, Data Presentation, Formatting, Complex Formulas, and Data Validation.</p>
+                </div>
+
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-title">IBM Z Xplore Advanced Badge</div>
+                    <div class="card-subtitle">Fall 2024</div>
+                    <p style="font-size: 0.85rem;">z/OS Administration & Operations, JCL, Data Set Management, Unix, Zowe Framework, Node.js, COBOL, REXX Scripting.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p><strong>Hemanth Dhamodharan</strong> | Candidate for Digital Solutions Analyst at American Express</p>
+        <p style="margin-top: 0.5rem;">University of North Texas | BS in Business Computer Information Systems</p>
+    </footer>
+
+</body>
+</html>
